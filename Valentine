@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dani 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #fff2b2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+a {
+  padding: 18px 36px;
+  background: #ff5c8a;
+  color: white;
+  text-decoration: none;
+  font-size: 22px;
+  border-radius: 40px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 32px;
+  border-radius: 28px;
+  width: 330px;
+  text-align: center;
+  animation: pop 0.4s ease;
+  position: relative;
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.flowers {
+  font-size: 44px;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+.countdown {
+  margin: 12px 0;
+  font-weight: bold;
+  color: #ff5c8a;
+}
+
+button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#yesBtn {
+  background: #ff5c8a;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+  position: absolute;
+}
+
+.signature {
+  margin-top: 18px;
+  font-style: italic;
+  color: #555;
+}
+
+.falling {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="#" onclick="openPopup()">Click me 💌</a>
+
+<div class="popup" id="popup">
+  <div class="popup-content" id="content">
+    <div class="flowers">🌹🌻🌹🌻</div>
+    <h2>Can you be my Valentine, Dani? 💖</h2>
+    <p>You make my days brighter than sunflowers 🌻 and my heart softer than roses 🌹</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button id="yesBtn" onclick="yes()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+    <div class="signature">– Love, Nikholwe ❤️</div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openPopup() {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("music").play();
+  startFlowers();
+  startCountdown();
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.top = Math.random() * 220 + "px";
+  btn.style.left = Math.random() * 220 + "px";
+}
+
+function yes() {
+  document.getElementById("content").innerHTML = `
+    <h2>She said YES!!! 💖😍</h2>
+    <p>Dinner is on me 😌🍷</p>
+    <div class="flowers">🌹🌻🌹🌻🌹</div>
+    <div class="signature">– Love, Nikholwe ❤️</div>
+  `;
+}
+
+function startFlowers() {
+  setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "falling";
+    flower.innerText = Math.random() > 0.5 ? "🌹" : "🌻";
+    flower.style.left = Math.random() * window.innerWidth + "px";
+    flower.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 7000);
+  }, 300);
+}
+
+function startCountdown() {
+  const countdown = document.getElementById("countdown");
+  const valentine = new Date(new Date().getFullYear(), 1, 14);
+
+  setInterval(() => {
+    const now = new Date();
+    const diff = valentine - now;
+
+    if (diff <= 0) {
+      countdown.innerHTML = "It’s Valentine’s Day 💘";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    countdown.innerHTML = `⏳ ${days} days ${hours}h ${mins}m to Valentine’s Day`;
+  }, 1000);
+}
+</script>
+
+</body>
+
+</html>
